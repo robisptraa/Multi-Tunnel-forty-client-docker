@@ -1,0 +1,44 @@
+
+
+services:
+  vpn-obets-a:
+    build: .
+    container_name: vpn_obets_a
+    privileged: true
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpn-dev.conf:/etc/openfortivpn/config:ro
+    ports:
+      - "8118:8118"
+    restart: unless-stopped
+
+  vpn-obets-b:
+    build: .
+    container_name: vpn_obets_b
+    privileged: true
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpn-e1.conf:/etc/openfortivpn/config:ro
+    ports:
+      - "8119:8118"
+    restart: unless-stopped
+
+  vpn-obebt-c:
+    build: .
+    container_name: vpn_obets_c
+    privileged: true
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpn-pac.conf:/etc/openfortivpn/config:ro
+    ports:
+      - "8120:8118"
+    restart: unless-stopped
